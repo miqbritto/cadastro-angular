@@ -1,0 +1,66 @@
+<body>
+    <div class="container">
+        
+        <h2>{{isLoginMode ? 'Login' : 'Cadastro'}}</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+            @if(!isLoginMode){
+                <mat-form-field class="custom-radius" appearance="outline">
+                    <mat-label>Nome</mat-label>
+                    <input 
+                        matInput
+                        type="text"
+                        formControlName="name">
+                </mat-form-field>
+            }
+
+            <div class="email-container">
+                <mat-form-field class="custom-radius" appearance="outline">
+                    <mat-label for="email">Email</mat-label>
+                        <input
+                            id="email" 
+                            type="email" 
+                            formControlName="email"
+                            matInput
+                            placeholder="seuemail@exemplo.com"
+                            />
+                    </mat-form-field>
+                </div>
+
+            <div class="senha-container">
+
+            <mat-form-field class="custom-radius" for="password" appearance="outline">
+                <mat-label for="password" >Senha</mat-label>
+                    <input 
+                        class="senha"
+                        id="password" 
+                        type="password"   
+                        formControlName="password" 
+                        matInput [type]="hide() ? 'password' : 'text'" />
+
+                        <button
+                            type="button"
+                            matIconButton
+                            matSuffix
+                            (click)="clickEvent($event)"
+                            [attr.aria-label]="'Hide password'"
+                            [attr.aria-pressed]="hide()"
+                            >
+                            <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                </mat-form-field>
+            </div>
+            
+            
+            <button matButton="outlined" class="botao">
+                {{isLoginMode ? "Login" : "Cadastrar"}}
+            </button>
+        </form>
+
+            <button class="botaoToggle" (click)="toggleButton()" matButton container-color="#59CCE9"> 
+                {{isLoginMode ? 'Ainda não tenho uma conta >' : 'Já tenho uma conta >'}} 
+            </button>
+
+    </div>
+</body>

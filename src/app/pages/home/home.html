@@ -1,0 +1,10 @@
+
+@if (user()) {
+    <h1>Bem vindo(a) {{user()?.name}}!</h1>
+    <p>Você está logado no email {{user()?.email}}</p>
+    <button (click)="userService.logout()" matButton="filled">Sair</button>
+}@else {
+    <h1>Ops! Você não devia estar aqui...</h1>
+    <button mat-button routerLink="/auth">Ir para o Login</button>
+}
+
